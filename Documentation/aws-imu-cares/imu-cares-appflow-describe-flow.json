@@ -1,0 +1,166 @@
+{
+  "flowArn": "arn:aws:appflow:ap-southeast-1:559050223736:flow/IMU-Cares",
+  "description": "Flow to collect IMU Cares form submission. Collection to run every Monday",
+  "flowName": "IMU-Cares",
+  "kmsArn": "arn:aws:kms:ap-southeast-1:559050223736:key/934d9005-b464-49b8-95ad-6879fe86cdee",
+  "flowStatus": "Draft",
+  "sourceFlowConfig": {
+    "connectorType": "CustomConnector",
+    "apiVersion": "v1.0",
+    "connectorProfileName": "Sharepoint-IT-Admin",
+    "sourceConnectorProperties": {
+      "CustomConnector": {
+        "entityName": "sites/studentimuedu.sharepoint.com,ca3c0cb9-8508-4f3f-bf8f-26d5984c4b11,08339a6e-407b-4259-b5c0-da6100dda905",
+        "customProperties": {
+          "subEntities": "[\"drives/b!uQw8ygiFP0-_jybVmExLEW6aMwh7QFlCtcDaYQDdqQXYm5-vSrm6TZswQeWfFObY/items/01Y5HCMTGVRAGS3EWGWBFLGEN7LK7665SB\"]"
+        }
+      }
+    }
+  },
+  "destinationFlowConfigList": [
+    {
+      "connectorType": "S3",
+      "destinationConnectorProperties": {
+        "S3": {
+          "bucketName": "msform-bronze",
+          "s3OutputFormatConfig": {
+            "fileType": "JSON",
+            "prefixConfig": {
+              "prefixType": "FILENAME",
+              "pathPrefixHierarchy": [
+                "EXECUTION_ID"
+              ]
+            },
+            "aggregationConfig": {
+              "aggregationType": "SingleFile"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "lastRunExecutionDetails": {
+    "mostRecentExecutionTime": "2026-03-25T16:01:29.605000+08:00",
+    "mostRecentExecutionStatus": "Successful"
+  },
+  "triggerConfig": {
+    "triggerType": "Scheduled",
+    "triggerProperties": {
+      "Scheduled": {
+        "scheduleExpression": "cron(0 0 ? * 2 *)",
+        "dataPullMode": "Complete",
+        "scheduleStartTime": "2026-03-29T00:00:00+08:00",
+        "timezone": "Asia/Kuala_Lumpur",
+        "scheduleOffset": 0
+      }
+    }
+  },
+  "tasks": [
+    {
+      "sourceFields": [
+        "name",
+        "id",
+        "size",
+        "file",
+        "lastModifiedBy",
+        "createdBy"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "PROJECTION"
+      },
+      "taskType": "Filter",
+      "taskProperties": {}
+    },
+    {
+      "sourceFields": [
+        "name"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "name",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "String",
+        "SOURCE_DATA_TYPE": "String"
+      }
+    },
+    {
+      "sourceFields": [
+        "id"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "id",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "String",
+        "SOURCE_DATA_TYPE": "String"
+      }
+    },
+    {
+      "sourceFields": [
+        "size"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "size",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "Integer",
+        "SOURCE_DATA_TYPE": "Integer"
+      }
+    },
+    {
+      "sourceFields": [
+        "file"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "file",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "Struct",
+        "SOURCE_DATA_TYPE": "Struct"
+      }
+    },
+    {
+      "sourceFields": [
+        "lastModifiedBy"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "lastModifiedBy",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "Struct",
+        "SOURCE_DATA_TYPE": "Struct"
+      }
+    },
+    {
+      "sourceFields": [
+        "createdBy"
+      ],
+      "connectorOperator": {
+        "CustomConnector": "NO_OP"
+      },
+      "destinationField": "createdBy",
+      "taskType": "Map",
+      "taskProperties": {
+        "DESTINATION_DATA_TYPE": "Struct",
+        "SOURCE_DATA_TYPE": "Struct"
+      }
+    }
+  ],
+  "createdAt": "2026-02-23T10:42:54.346000+08:00",
+  "lastUpdatedAt": "2026-03-25T16:03:51.718000+08:00",
+  "createdBy": "arn:aws:sts::559050223736:assumed-role/AWSReservedSSO_DataLakeDeveloper_5a4fdff39daec202/DzahinAdilDzahrin@imu.edu.my",
+  "lastUpdatedBy": "arn:aws:sts::559050223736:assumed-role/AWSReservedSSO_DataLakeDeveloper_5a4fdff39daec202/DzahinAdilDzahrin@imu.edu.my",
+  "tags": {},
+  "metadataCatalogConfig": {},
+  "schemaVersion": 2
+}

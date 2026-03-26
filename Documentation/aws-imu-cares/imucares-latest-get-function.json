@@ -1,0 +1,46 @@
+{
+  "Configuration": {
+    "FunctionName": "imucares-latest",
+    "FunctionArn": "arn:aws:lambda:ap-southeast-1:559050223736:function:imucares-latest",
+    "Runtime": "python3.13",
+    "Role": "arn:aws:iam::559050223736:role/Lambda-Execution-Role",
+    "Handler": "lambda_function.lambda_handler",
+    "CodeSize": 1363,
+    "Description": "Lambda to convert latest xlsx from IMU Cares form output file to parquet format",
+    "Timeout": 183,
+    "MemorySize": 512,
+    "LastModified": "2026-02-23T04:10:51.000+0000",
+    "CodeSha256": "qZZULHaZzoH7+jbkTQIRHsFNOvK0er2QQIgf5+PYazQ=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "6fd8a576-b75f-4811-a4a3-08e8f1058c1b",
+    "Layers": [
+      {
+        "Arn": "arn:aws:lambda:ap-southeast-1:336392948345:layer:AWSSDKPandas-Python313-Arm64:7",
+        "CodeSize": 47856590
+      }
+    ],
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "arm64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:ap-southeast-1::runtime:15b6277d72513ff8127d4dd2d54a7ff6c0dd1340a8508cc2decb1ac9ba7c3441"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/imucares-latest"
+    }
+  }
+}

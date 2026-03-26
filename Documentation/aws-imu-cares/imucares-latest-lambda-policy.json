@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Id": "default",
+  "Statement": [
+    {
+      "Sid": "lambda-d23f7383-d894-40cf-a138-7325c2021c24",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "s3.amazonaws.com"
+      },
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:ap-southeast-1:559050223736:function:imucares-latest",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceAccount": "559050223736"
+        },
+        "ArnLike": {
+          "AWS:SourceArn": "arn:aws:s3:::msform-bronze"
+        }
+      }
+    }
+  ]
+}
